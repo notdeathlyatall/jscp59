@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Calculator with Variables</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        background-color: #f0f0f0;
+      }
+      .calculator {
+        background-color: #333;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        padding: 20px;
+        width: 250px;
+      }
+      .display {
+        background-color: #222;
+        color: white;
+        font-size: 24px;
+        text-align: right;
+        padding: 10px;
+        margin-bottom: 10px;
+        border-radius: 5px;
+        min-height: 40px;
+      }
+      .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+      button {
+        background-color: #666;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        padding: 15px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+      }
+      button:hover {
+        background-color: #888;
+      }
+      button.operator {
+        background-color: #ff9500;
+      }
+      button.operator:hover {
+        background-color: #ffb84d;
+      }
+      button.equal {
+        background-color: #ff3b30;
+        grid-column: span 2;
+      }
+      button.equal:hover {
+        background-color: #ff6b66;
+      }
+      button.clear {
+        background-color: #8e8e93;
+      }
+      button.clear:hover {
+        background-color: #a8a8ae;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="calculator">
+      <div class="display" id="display">0</div>
+      <div class="buttons">
+        <button class="clear" onclick="clearDisplay()">C</button>
+        <button class="operator" onclick="appendToDisplay('/')">/</button>
+        <button class="operator" onclick="appendToDisplay('*')">*</button>
+        <button class="operator" onclick="appendToDisplay('-')">-</button>
+        <button onclick="appendToDisplay('7')">7</button>
+        <button onclick="appendToDisplay('8')">8</button>
+        <button onclick="appendToDisplay('9')">9</button>
+        <button class="operator" onclick="appendToDisplay('+')">+</button>
+        <button onclick="appendToDisplay('4')">4</button>
+        <button onclick="appendToDisplay('5')">5</button>
+        <button onclick="appendToDisplay('6')">6</button>
+        <button onclick="appendToDisplay('3')">3</button>
+        <button onclick="appendToDisplay('2')">2</button>
+        <button onclick="appendToDisplay('1')">1</button>
+        <button onclick="appendToDisplay('0')">0</button>
+        <button onclick="appendToDisplay('.')">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+      </div>
+    </div>
+
+    <script>
+      // Using variables to store calculator state
+      let displayElement = document.getElementById("display");
+      let currentInput = ""; // Variable to hold current input string
+      let operator = ""; // Variable to hold the selected operator
+      let previousInput = ""; // Variable to hold the previous input for calculation
+
+      function appendToDisplay(value) {
+        // Check if the value is an operator
+        if (["+", "-", "*", "/"].includes(value)) {
+          if (currentInput !== "") {
+            if (previousInput !== "" && operator !== "") {
+              calculate();
+            }
+            operator = value; // Assign operator variable
+            previousInput = currentInput; // Assign previous input variable
+            currentInput = ""; // Reset current input
+          }
+        } else {
+          currentInput += value; // Append to current input variable
+          displayElement.textContent = currentInput; // Update display using variable
+        }
+      }
+
+      function calculate() {
+        // Perform calculation using variables
+        if (previousInput !== "" && currentInput !== "" && operator !== "") {
+          let result; // Variable to hold the result
+          const prev = parseFloat(previousInput); // Convert to number using variable
+          const curr = parseFloat(currentInput); // Convert to number using variable
+          // Use switch statement with operator variable
+          switch (operator) {
+            case "+":
+              result = prev + curr; // Addition operator
+              break;
+            case "-":
+              result = prev - curr; // Subtraction operator
+              break;
+            case "*":
+              result = prev * curr; // Multiplication operator
+              break;
+            case "/":
+              result = prev / curr; // Division operator
+              break;
+          }
+          displayElement.textContent = result; // Update display with result variable
+          currentInput = result.toString(); // Update current input variable
+          previousInput = ""; // Reset previous input variable
+          operator = ""; // Reset operator variable
+        }
+      }
+
+      function clearDisplay() {
+        displayElement.textContent = "0"; // Reset display using variable
+        currentInput = ""; // Reset current input variable
+        operator = ""; // Reset operator variable
+        previousInput = ""; // Reset previous input variable
+      }
+    </script>
+  </body>
+</html>
